@@ -48,6 +48,7 @@ const initialForm: FormValues = {
   in_stock: true,
   stock: null,
   on_sale: false,
+  hidden: false,
 };
 
 const calcPrePriceFromMargin = (original: number, margin: number) =>
@@ -104,6 +105,7 @@ export default function ProductFormPage() {
         in_stock: product.in_stock,
         stock: product.stock ?? null,
         on_sale: product.on_sale,
+        hidden: product.hidden ?? false,
         images: [],
       };
 
@@ -583,6 +585,16 @@ export default function ProductFormPage() {
                   />
                 }
                 label="On Sale"
+              />
+              <FormControlLabel
+                control={
+                  <Switch
+                    checked={form.hidden}
+                    onChange={() => handleToggle("hidden")}
+                    color="warning"
+                  />
+                }
+                label="Hidden from shop"
               />
             </Box>
 

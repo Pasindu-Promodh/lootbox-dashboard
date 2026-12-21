@@ -54,12 +54,12 @@ export async function updateProduct(
 }
 
 /**
- * Bulk-update flags (in_stock / on_sale / featured) for a set of products at
+ * Bulk-update flags (in_stock / on_sale / featured / hidden) for a set of products at
  * once — used by the Products page's bulk action bar.
  */
 export async function bulkUpdateProducts(
   ids: string[],
-  updates: Partial<Pick<Product, "in_stock" | "on_sale" | "featured">>
+  updates: Partial<Pick<Product, "in_stock" | "on_sale" | "featured" | "hidden">>
 ) {
   if (ids.length === 0) return true;
 

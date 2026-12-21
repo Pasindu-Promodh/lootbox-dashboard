@@ -24,6 +24,8 @@ export type Product = {
   /** Units on hand; null = not tracked (only the in_stock flag is used). */
   stock: number | null;
   on_sale: boolean;
+  /** Hidden from the shop: not listed and can't be ordered. */
+  hidden: boolean;
   sold_count: number;
   added_date: string;
 };

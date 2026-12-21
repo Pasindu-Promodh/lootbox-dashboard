@@ -28,6 +28,8 @@ import Inventory2Icon from "@mui/icons-material/Inventory2";
 import LoyaltyIcon from "@mui/icons-material/Loyalty";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import ChecklistIcon from "@mui/icons-material/Checklist";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import {
   DataGrid,
   type GridColDef,
@@ -45,13 +47,14 @@ import { deleteProduct, bulkUpdateProducts } from "../services/productsCrud";
 const calcDiscountFromPrices = (pre: number, price: number) =>
   pre ? Math.round(((pre - price) / pre) * 100) : 0;
 
-type StockFilter = "in_stock" | "out_of_stock" | "on_sale" | "featured";
+type StockFilter = "in_stock" | "out_of_stock" | "on_sale" | "featured" | "hidden";
 
 const STOCK_FILTERS: { key: StockFilter; label: string }[] = [
   { key: "in_stock", label: "In Stock" },
   { key: "out_of_stock", label: "Out of Stock" },
   { key: "on_sale", label: "On Sale" },
   { key: "featured", label: "Featured" },
+  { key: "hidden", label: "Hidden" },
 ];
 
 export default function ProductsPage() {
@@ -125,6 +128,7 @@ export default function ProductsPage() {
       if (activeFilters.has("out_of_stock") && p.in_stock) return false;
       if (activeFilters.has("on_sale") && !p.on_sale) return false;
       if (activeFilters.has("featured") && !p.featured) return false;
+      if (activeFilters.has("hidden") && !p.hidden) return false;
 
       return true;
     });
@@ -189,9 +193,9 @@ export default function ProductsPage() {
     setBulkDeleteDialogOpen(false);
   };
 
-  // ── Bulk flag update (in stock / out of stock / sale / featured) ───
+  // ── Bulk flag update (in stock / out of stock / sale / featured / hidden) ───
   const handleBulkFlagUpdate = async (
-    updates: Partial<Pick<Product, "in_stock" | "on_sale" | "featured">>
+    updates: Partial<Pick<Product, "in_stock" | "on_sale" | "featured" | "hidden">>
   ) => {
     setBulkActionAnchor(null);
     if (selectedIds.length === 0) return;
@@ -333,7 +337,7 @@ export default function ProductsPage() {
     {
       field: "status",
       headerName: "Status",
-      width: 100,
+      width: 130,
       sortable: false,
       renderCell: (params) => (
         <Box display="flex" width="100%">
@@ -376,6 +380,20 @@ export default function ProductsPage() {
             {params.row.on_sale && (
               <Tooltip title="On sale">
                 <LoyaltyIcon color="error" />
+              </Tooltip>
+            )}
+          </Box>
+          <Box
+            sx={{
+              flex: 1,
+              alignItems: "center",
+              display: "flex",
+              justifyContent: "center",
+            }}
+          >
+            {params.row.hidden && (
+              <Tooltip title="Hidden from shop">
+                <VisibilityOffIcon color="action" />
               </Tooltip>
             )}
           </Box>
@@ -580,6 +598,15 @@ export default function ProductsPage() {
           <MenuItem onClick={() => handleBulkFlagUpdate({ featured: false })}>
             <ListItemIcon><StarBorderIcon fontSize="small" /></ListItemIcon>
             <ListItemText>Remove Featured</ListItemText>
+          </MenuItem>
+          <Divider />
+          <MenuItem onClick={() => handleBulkFlagUpdate({ hidden: true })}>
+            <ListItemIcon><VisibilityOffIcon fontSize="small" /></ListItemIcon>
+            <ListItemText>Hide from Shop</ListItemText>
+          </MenuItem>
+          <MenuItem onClick={() => handleBulkFlagUpdate({ hidden: false })}>
+            <ListItemIcon><VisibilityIcon fontSize="small" color="success" /></ListItemIcon>
+            <ListItemText>Show in Shop</ListItemText>
           </MenuItem>
         </Menu>
 
