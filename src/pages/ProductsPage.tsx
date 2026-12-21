@@ -312,19 +312,6 @@ export default function ProductsPage() {
       ),
     },
     {
-      field: "stock",
-      headerName: "Stock",
-      width: 60,
-      renderCell: (params) => (
-        <Typography
-          sx={{ flex: 1, textAlign: "right" }}
-          color={params.value === 0 ? "error" : undefined}
-        >
-          {params.value ?? "—"}
-        </Typography>
-      ),
-    },
-    {
       field: "sold_count",
       headerName: "Sold",
       width: 50,

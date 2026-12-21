@@ -190,17 +190,6 @@ export default function ProductFormPage() {
     });
   };
 
-  // Empty = stock not tracked. The DB keeps in_stock in sync when tracked.
-  const handleStockChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value;
-    const stock = raw === "" ? null : Math.max(0, Math.round(Number(raw)));
-    setForm((prev) => ({
-      ...prev,
-      stock,
-      in_stock: stock === null ? prev.in_stock : stock > 0,
-    }));
-  };
-
   const handleDiscountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newDiscount = Math.round(Number(e.target.value));
 
@@ -546,17 +535,6 @@ export default function ProductFormPage() {
               Final Price: <strong>{form.price}</strong>
             </Typography>
 
-            <TextField
-              label="Stock quantity"
-              name="stock"
-              type="number"
-              value={form.stock ?? ""}
-              onChange={handleStockChange}
-              slotProps={{ htmlInput: { min: 0, step: 1 } }}
-              helperText="Leave empty to not track stock. When set, orders reduce it and 'In Stock' turns off at 0."
-              fullWidth
-            />
-
             <Box display="flex" gap={2}>
               <FormControlLabel
                 control={
@@ -572,7 +550,6 @@ export default function ProductFormPage() {
                   <Switch
                     checked={form.in_stock}
                     onChange={() => handleToggle("in_stock")}
-                    disabled={form.stock !== null}
                   />
                 }
                 label="In Stock"
