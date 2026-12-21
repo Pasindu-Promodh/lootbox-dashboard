@@ -49,6 +49,7 @@ const initialForm: FormValues = {
   stock: null,
   on_sale: false,
   hidden: false,
+  delivery_fee: 350,
 };
 
 const calcPrePriceFromMargin = (original: number, margin: number) =>
@@ -106,6 +107,7 @@ export default function ProductFormPage() {
         stock: product.stock ?? null,
         on_sale: product.on_sale,
         hidden: product.hidden ?? false,
+        delivery_fee: product.delivery_fee ?? 350,
         images: [],
       };
 
@@ -154,6 +156,11 @@ export default function ProductFormPage() {
   const selectedCategory = categories.find((c) => c.name === form.category);
 
   const subOptions = selectedCategory?.subs ?? [];
+
+  const handleDeliveryFeeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const fee = Math.max(0, Math.round(Number(e.target.value)));
+    setForm((prev) => ({ ...prev, delivery_fee: fee }));
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -265,6 +272,7 @@ export default function ProductFormPage() {
       form.category.trim() !== "" &&
       form.sub_category.trim() !== "" &&
       form.price > 0 &&
+      form.delivery_fee > 0 &&
       localImages.length > 0
     );
   };
@@ -534,6 +542,18 @@ export default function ProductFormPage() {
             <Typography variant="h6">
               Final Price: <strong>{form.price}</strong>
             </Typography>
+
+            <TextField
+              label="Delivery fee"
+              name="delivery_fee"
+              type="number"
+              value={form.delivery_fee}
+              onChange={handleDeliveryFeeChange}
+              slotProps={{ htmlInput: { min: 1, step: 10 } }}
+              helperText="Charged once per order at checkout. Rs 350 unless the item is bulky."
+              error={!(form.delivery_fee > 0)}
+              fullWidth
+            />
 
             <Box display="flex" gap={2}>
               <FormControlLabel

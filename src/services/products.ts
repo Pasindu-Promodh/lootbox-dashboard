@@ -26,6 +26,8 @@ export type Product = {
   on_sale: boolean;
   /** Hidden from the shop: not listed and can't be ordered. */
   hidden: boolean;
+  /** Delivery charge for an order of this product (default 350). */
+  delivery_fee: number;
   sold_count: number;
   added_date: string;
 };

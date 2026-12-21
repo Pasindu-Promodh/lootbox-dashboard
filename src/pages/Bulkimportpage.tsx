@@ -438,6 +438,7 @@ export default function BulkImportPage() {
           stock: null,
           on_sale: false,
           hidden: false,
+          delivery_fee: 350,
         });
         if (!success) throw new Error("addProduct returned false");
 
